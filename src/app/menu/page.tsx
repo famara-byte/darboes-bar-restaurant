@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Languages } from "lucide-react";
@@ -14,10 +14,16 @@ export default function DigitalMenuPage() {
   const translation = language ? getMenuTranslation(language) : null;
   const dishes = useMemo(() => category === "All" ? menuItems : menuItems.filter((item) => item.category === category), [category]);
 
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("lang");
+    if (menuLanguages.some((entry) => entry.code === code)) setLanguage(code as MenuLanguage);
+  }, []);
+
   function chooseLanguage(value: MenuLanguage) {
     setLanguage(value);
     document.documentElement.lang = value;
     document.documentElement.dir = value === "ar" ? "rtl" : "ltr";
+    window.history.replaceState(null, "", `/menu?lang=${value}`);
   }
 
   if (!language || !translation) {
