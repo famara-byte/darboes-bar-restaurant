@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, Phone, Sparkles, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { restaurantData } from "@/data/restaurantData";
 
 type Props = { selectedCount: number; onBook: () => void };
-const links = [["Menu", "#menu"], ["Live Music", "#live-music"], ["Reviews", "#reviews"], ["Location", "#location"]];
+const links = [["Menu", "#menu"], ["Gallery", "#gallery"], ["Live Music", "#live-music"], ["Reviews", "#reviews"], ["Location", "#location"]];
 
 export function Navbar({ selectedCount, onBook }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -16,7 +16,7 @@ export function Navbar({ selectedCount, onBook }: Props) {
           <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/70 bg-gold/10 font-display text-lg font-bold text-gold">D</span>
           <span className="leading-tight"><span className="block font-display text-sm text-sand sm:text-base">Darboe&apos;s</span><span className="text-[10px] uppercase tracking-[.2em] text-muted">Bar &amp; Restaurant</span></span>
         </a>
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
           {links.map(([label, href]) => <a key={href} href={href} className="text-sm text-sand/75 transition hover:text-gold">{label}</a>)}
         </nav>
         <div className="hidden items-center gap-4 md:flex">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Footer } from "@/components/Footer";
+import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { LiveMusicAndReviews } from "@/components/LiveMusicAndReviews";
 import { LocationSection } from "@/components/LocationSection";
@@ -31,6 +32,7 @@ export default function HomePage() {
       <main>
         <Hero onReserve={() => setDrawerOpen(true)} />
         <MenuSection selectedItems={selectedItems} onQuantityChange={updateQuantity} />
+        <Gallery />
         <LiveMusicAndReviews onBook={() => setDrawerOpen(true)} />
         <LocationSection />
       </main>
