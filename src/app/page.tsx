@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Footer } from "@/components/Footer";
-import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { LiveMusicAndReviews } from "@/components/LiveMusicAndReviews";
 import { LocationSection } from "@/components/LocationSection";
 import { MenuSection } from "@/components/MenuSection";
 import { Navbar } from "@/components/Navbar";
 import { ReservationDrawer } from "@/components/ReservationDrawer";
+import { DigitalMenuQR } from "@/components/DigitalMenuQR";
 import type { MenuItem } from "@/data/restaurantData";
 
 export default function HomePage() {
@@ -31,8 +31,8 @@ export default function HomePage() {
       <Navbar selectedCount={selectedCount} onBook={() => setDrawerOpen(true)} />
       <main>
         <Hero onReserve={() => setDrawerOpen(true)} />
+        <DigitalMenuQR />
         <MenuSection selectedItems={selectedItems} onQuantityChange={updateQuantity} />
-        <Gallery />
         <LiveMusicAndReviews onBook={() => setDrawerOpen(true)} />
         <LocationSection />
       </main>
