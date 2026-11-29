@@ -10,7 +10,7 @@ import { useMenuLanguage } from "@/components/LanguageProvider";
 const INTERVAL_MS = 3000;
 
 export function HeroSlider() {
-  const { language } = useMenuLanguage();
+  const { language, t } = useMenuLanguage();
   const translation = getMenuTranslation(language);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -71,7 +71,7 @@ export function HeroSlider() {
       onTouchEnd={onTouchEnd}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Featured dishes"
+      aria-label={t("hero_carousel")}
     >
       {menuItems.map((item, i) => (
         <div
@@ -103,15 +103,15 @@ export function HeroSlider() {
           </div>
         </div>
         <div className="mt-5 flex items-center justify-between gap-3">
-          <a href="/#menu" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-gold hover:text-amber-300">See the full menu <ArrowUpRight size={15} /></a>
-          <div className="flex items-center" role="tablist" aria-label="Choose dish">
+          <a href="/#menu" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-semibold text-gold hover:text-amber-300">{t("hero_seeMenu")} <ArrowUpRight size={15} /></a>
+          <div className="flex items-center" role="tablist" aria-label={t("hero_chooseDish")}>
             {menuItems.map((item, i) => (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
-                aria-label={`Show ${translation.dishes[item.id].name}`}
+                aria-label={t("hero_showDish", { name: translation.dishes[item.id].name })}
                 onClick={() => go(i)}
                 className="grid h-5 w-3 place-items-center sm:w-4"
               >

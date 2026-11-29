@@ -5,19 +5,19 @@ import { Footer } from "@/components/Footer";
 import { FoodMenu } from "@/components/FoodMenu";
 import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
-import { LanguageProvider } from "@/components/LanguageProvider";
+import { LanguageProvider, useSite } from "@/components/LanguageProvider";
 import { LiveMusicAndReviews } from "@/components/LiveMusicAndReviews";
 import { LocationSection } from "@/components/LocationSection";
 import { Navbar } from "@/components/Navbar";
 import { ReservationDrawer } from "@/components/ReservationDrawer";
 
-export default function HomePage() {
+function HomeContent() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-
+  const { dir } = useSite();
   return (
-    <LanguageProvider>
+    <>
       <Navbar selectedCount={0} onBook={() => setDrawerOpen(true)} />
-      <main>
+      <main dir={dir}>
         <Hero onReserve={() => setDrawerOpen(true)} />
         <Gallery />
         <FoodMenu />
@@ -26,6 +26,14 @@ export default function HomePage() {
       </main>
       <Footer />
       <ReservationDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} selectedItems={{}} onQuantityChange={() => undefined} />
+    </>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <LanguageProvider>
+      <HomeContent />
     </LanguageProvider>
   );
 }
