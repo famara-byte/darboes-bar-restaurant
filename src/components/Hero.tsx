@@ -1,35 +1,53 @@
-import Image from "next/image";
+"use client";
+
 import { ArrowDown, ArrowUpRight, Music2, Star } from "lucide-react";
-import { menuItems } from "@/data/restaurantData";
+import { HeroSlider } from "@/components/HeroSlider";
+import { useHeroParallax } from "@/hooks/useHeroParallax";
 
 type Props = { onReserve: () => void };
+
+// translate3d driven by the --mx / --my custom properties; depth = pixels at full deflection.
+const shift = (x: number, y: number = x) => ({ transform: `translate3d(calc(var(--mx, 0) * ${x}px), calc(var(--my, 0) * ${y}px), 0)` });
+
 export function Hero({ onReserve }: Props) {
-  const featuredDish = menuItems[0];
+  const heroRef = useHeroParallax<HTMLElement>();
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-hero-glow">
+    <section ref={heroRef} id="home" className="relative isolate overflow-hidden bg-hero-glow">
       <div className="absolute inset-0 -z-10 opacity-25" style={{ backgroundImage: "linear-gradient(115deg, transparent 20%, rgba(245,158,11,.10) 60%, transparent), radial-gradient(circle at 80% 45%, rgba(217,119,6,.2), transparent 30%)" }} />
+      {/* Background glow shapes at different depths */}
+      <div aria-hidden className="pointer-events-none absolute -z-10 left-[6%] top-[12%] h-72 w-72 rounded-full bg-gold/10 blur-3xl will-change-transform" style={shift(-46, -34)} />
+      <div aria-hidden className="pointer-events-none absolute -z-10 right-[4%] bottom-[8%] h-96 w-96 rounded-full bg-ember/20 blur-3xl will-change-transform" style={shift(58, 40)} />
+      <div aria-hidden className="pointer-events-none absolute -z-10 right-[34%] top-[6%] hidden h-40 w-40 rounded-full border border-gold/20 will-change-transform lg:block" style={shift(-26, 22)} />
+
       <div className="container-shell grid min-h-[630px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
         <div>
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-semibold tracking-wide text-gold"><Star size={14} fill="currentColor" /> #4 in Kololi · 4.5★ guest rating</div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[.28em] text-ember">Senegambia Strip · Kololi, The Gambia</p>
-          <h1 className="max-w-3xl font-display text-5xl leading-[1.08] text-sand sm:text-6xl xl:text-7xl">A taste of The Gambia, <span className="italic text-gold">served sizzling.</span></h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-sand/65 sm:text-lg">Discover authentic Gambian cuisine, sizzling iron-plate grills and nightly live music at the heart of the Senegambia Strip.</p>
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-semibold tracking-wide text-gold will-change-transform" style={shift(10, 7)}><Star size={14} fill="currentColor" /> #4 in Kololi · 4.5★ guest rating</div>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[.28em] text-ember will-change-transform" style={shift(8, 5)}>Senegambia Strip · Kololi, The Gambia</p>
+          <h1 className="max-w-3xl font-display text-5xl leading-[1.08] text-sand will-change-transform sm:text-6xl xl:text-7xl" style={shift(16, 10)}>A taste of The Gambia, <span className="italic text-gold">served sizzling.</span></h1>
+          <p className="mt-6 max-w-xl text-base leading-7 text-sand/65 will-change-transform sm:text-lg" style={shift(9, 6)}>Discover authentic Gambian cuisine, sizzling iron-plate grills and nightly live music at the heart of the Senegambia Strip.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <button onClick={onReserve} className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-4 text-sm font-bold text-obsidian transition hover:bg-amber-300"><ArrowUpRight size={17} /> Reserve via WhatsApp</button>
             <a href="/#menu" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-4 text-sm font-semibold text-sand transition hover:border-gold/60 hover:text-gold">View Digital Menu <ArrowDown size={16} /></a>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-sand/60"><span className="inline-flex items-center gap-2"><Star size={15} className="text-gold" /> 950+ guest reviews</span><span className="inline-flex items-center gap-2"><Music2 size={15} className="text-gold" /> Live music nightly</span><span>Open daily · 8 AM – 2 AM</span></div>
         </div>
+
+        {/* 3D slider card: perspective on the wrapper, tilt follows the pointer */}
         <div className="relative mx-auto w-full max-w-[500px] [perspective:1200px]">
-          <div className="absolute -inset-5 rounded-[2rem] border border-gold/20" />
-          <div className="absolute -right-2 top-10 h-64 w-64 rounded-full bg-ember/20 blur-3xl" />
-          <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[1.6rem] border border-white/15 bg-charcoal shadow-[0_35px_90px_rgba(0,0,0,.55)] transition duration-700 ease-out [transform:rotateY(-9deg)_rotateX(3deg)] hover:[transform:rotateY(0deg)_rotateX(0deg)]">
-            <Image src={featuredDish.image} alt={featuredDish.imageAlt} fill priority sizes="(max-width: 1024px) 90vw, 500px" className="object-cover transition duration-700 group-hover:scale-105" unoptimized />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-black/15" />
-            <div className="absolute left-5 top-5 rounded-full border border-gold/40 bg-black/55 px-4 py-2 text-[10px] uppercase tracking-[.18em] text-gold">A Darboe&apos;s favourite</div>
-            <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9"><div className="mb-4 h-px w-14 bg-gold" /><p className="text-xs uppercase tracking-[.2em] text-sand/65">Gambian signature · GMD {featuredDish.price}</p><h2 className="mt-3 max-w-sm font-display text-3xl leading-tight text-sand sm:text-4xl">{featuredDish.name}</h2><p className="mt-3 max-w-sm text-sm leading-6 text-sand/70">A rich, bright taste of the coast, prepared with care and served with good rhythm.</p><a href="/#menu" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-amber-300">See the full menu <ArrowUpRight size={15} /></a></div>
+          <div
+            className="relative will-change-transform [transform-style:preserve-3d]"
+            style={{ transform: "rotateY(calc(-6deg + var(--mx, 0) * 12deg)) rotateX(calc(3deg + var(--my, 0) * -9deg))" }}
+          >
+            <div aria-hidden className="absolute -inset-5 rounded-[2rem] border border-gold/20" style={{ transform: "translateZ(-30px)" }} />
+            <div aria-hidden className="absolute -right-2 top-10 h-64 w-64 rounded-full bg-ember/20 blur-3xl" style={{ transform: "translateZ(-60px)" }} />
+            <div style={{ transform: "translateZ(0)" }}>
+              <HeroSlider />
+            </div>
+            <div className="absolute -left-2 -top-5 rounded-2xl border border-gold/30 bg-[#171412]/95 px-4 py-2.5 shadow-xl backdrop-blur sm:-left-4 sm:px-5 sm:py-3" style={{ transform: "translateZ(60px)" }}>
+              <p className="text-[10px] uppercase tracking-[.18em] text-sand/50">Made with local flavour</p>
+              <p className="mt-1 font-display text-lg text-gold">Good food. Good rhythm.</p>
+            </div>
           </div>
-          <div className="absolute -bottom-5 -left-4 rounded-2xl border border-gold/30 bg-[#171412]/95 px-5 py-3 shadow-xl backdrop-blur"><p className="text-[10px] uppercase tracking-[.18em] text-sand/50">Made with local flavour</p><p className="mt-1 font-display text-lg text-gold">Good food. Good rhythm.</p></div>
         </div>
       </div>
     </section>
